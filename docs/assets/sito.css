@@ -108,7 +108,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .m-check:checked + .m-btn { background: var(--oro-chiaro); border-color: var(--oro-chiaro); color: var(--ink); }
   .m-check:checked + .m-btn .apri { display: none; }
   .m-check:checked + .m-btn .chiudi { display: inline; }
-  .menu { position: fixed; inset: 0; z-index: 60; background: var(--notte) var(--cielo) 66px 40px / 132px; color: var(--perg);
+  .menu { position: fixed; inset: 0; z-index: 60; background: linear-gradient(rgba(13, 24, 72, .88), rgba(13, 24, 72, .88)), var(--cielo) 66px 40px / 132px, var(--notte);
+    color: var(--perg);
     padding: 5.5rem var(--bordo) 2rem; overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .3s, visibility .3s; }
   .m-check:checked ~ .menu { visibility: visible; opacity: 1; }
   .menu ul { flex-direction: column; gap: 0; }
