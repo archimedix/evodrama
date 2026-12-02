@@ -458,6 +458,7 @@ def pagina(path, titolo, corpo, desc, sezione="", cls="", stile="", dati=(), ind
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="EvoDrama, Centro Studi sul Teatro Medioevale e Rinascimentale">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="msvalidate.01" content="0E0D8283366F74C0F475C59C6F2A19C8">
 <script type="application/ld+json">{ld}</script>
 <meta name="theme-color" content="#14235e">
 <link rel="icon" href="{root}assets/img/marchio.svg" type="image/svg+xml">
