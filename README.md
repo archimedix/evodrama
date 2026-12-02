@@ -45,7 +45,7 @@ python3 -m venv .venv && .venv/bin/pip install beautifulsoup4 weasyprint
 DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/python libro/build.py --pdf
 ```
 
-Il primo comando scrive le pagine HTML in `docs/`. Il secondo scrive `libro/index.html`, la pagina unica
+Il primo comando scrive le pagine HTML in `docs/`, con `404.html`, `sitemap.xml` e `robots.txt`. Il secondo scrive `libro/index.html`, la pagina unica
 da cui si stampa, e il volume `docs/EvoDrama.pdf`. Su macOS WeasyPrint vuole `pango` di Homebrew
 (`brew install pango`). Per vedere il sito in locale basta aprire `docs/index.html`: i collegamenti sono
 tutti relativi.
@@ -67,6 +67,15 @@ all'indice. Alcune date con refusi evidenti sono corrette: l'elenco è in `GIORN
 I colori indicano le città (Viterbo, Roma, Vicenza, Anagni) e, nello scaffale, gli editori. I caratteri
 sono Grenze Gotisch e Alegreya, serviti da `docs/assets/fonts`.
 
+## Motori di ricerca
+
+Ogni pagina ha titolo e descrizione propri, l'indirizzo canonico su `evodrama.archimedix.net`, l'anteprima
+per i social (`assets/img/condivisione.png`, generata da `sito/marchio.py`) e i dati strutturati di
+schema.org: il sito, il Centro con i nomi alternativi (`evodrama.net`, «Teatro Medievale») e, nelle pagine
+dei convegni, l'evento con date e luogo. La sitemap elenca le pagine del sito nuovo; quando cambiano i
+contenuti aggiorna `GIORNO_BUILD` in `sito/build.py`. Le pagine di `docs/source` hanno `noindex`: sono
+una copia dei testi già presenti nel sito nuovo.
+
 ## Il volume
 
 17×24 cm, con testatine, numeri di pagina, indice generale con le pagine, tavola cronologica e indice dei
@@ -79,7 +88,8 @@ caratteri del volume sono EB Garamond e Cinzel.
 `docs/source` è la copia di evodrama.net fatta con HTTrack il 7 aprile 2024, un WordPress con il tema
 Twenty Eleven. Dalla copia sono stati tolti i feed, le pagine di reindirizzamento, la ricerca, i moduli
 dei commenti, gli script e i metadati di WordPress, che senza il server non funzionavano. Testi, pagine,
-menu e stile sono rimasti com'erano. In cima a ogni pagina c'è una nota che rimanda al sito nuovo.
+menu e stile sono rimasti com'erano. In cima a ogni pagina c'è una nota che rimanda al sito nuovo, e
+nella testa un `noindex` perché i motori di ricerca mostrino il sito nuovo e non la copia.
 
 I nomi dei file (`index5c7e.html`, …) sono quelli dati da HTTrack: i generatori li usano, quindi non si
 cambiano.

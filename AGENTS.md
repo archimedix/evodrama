@@ -31,6 +31,9 @@ python3 -m http.server -d docs 8766                                             
 - Controlla le pagine a 1440 px e a 375 px. Prima di uno screenshot chiudi le animazioni con
   `document.getAnimations().forEach(a => a.finish())`.
 - I collegamenti restano relativi: il sito deve funzionare anche aprendo `docs/index.html` dal disco.
+  Fa eccezione `404.html`, che GitHub Pages serve a qualunque profondità: lì i percorsi partono da `/`.
+- Una pagina nuova passa da `pagina()`: così entra nella sitemap e riceve canonical, Open Graph e dati
+  strutturati. Le pagine di `docs/source` restano `noindex`.
 
 ## Scelte da rispettare
 

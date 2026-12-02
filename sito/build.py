@@ -10,6 +10,7 @@ Uso:
 import hashlib
 import html
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -27,6 +28,9 @@ E = html.escape
 _pulisci = L.clean_text
 L.clean_text = lambda s: _pulisci(re.sub("\u00ad\\s+", "", s))
 PDF = OUT / "EvoDrama.pdf"                   # lo scrive libro/build.py --pdf
+SITO = "https://evodrama.archimedix.net/"   # indirizzo pubblico (docs/CNAME)
+GIORNO_BUILD = "2026-12-02"                  # data per la sitemap: aggiornala quando cambiano i contenuti
+PAGINE = []                                  # percorsi scritti, per la sitemap
 
 # Impronta di stile e script: cambia quando cambiano, così il browser non usa copie vecchie.
 VER = hashlib.md5((OUT / "assets" / "sito.css").read_bytes()
@@ -35,6 +39,45 @@ VER = hashlib.md5((OUT / "assets" / "sito.css").read_bytes()
 # La dedica del volume (libro/build.py) compare come biglietto nella pagina iniziale.
 # Metti False per pubblicare il sito senza.
 DEDICA_IN_HOME = False
+
+# --------------------------------------------------------------------------- dati strutturati
+CENTRO = {
+    "@type": "Organization", "@id": SITO + "#centro",
+    "name": "Centro Studi sul Teatro Medioevale e Rinascimentale",
+    "alternateName": ["Centro Studi sul Teatro Medievale e Rinascimentale", "EvoDrama", "evodrama.net"],
+    "foundingDate": "1975", "foundingLocation": {"@type": "Place", "name": "Viterbo"},
+    "founder": {"@type": "Person", "name": "Federico Doglio"},
+    "url": SITO, "logo": SITO + "assets/img/marchio-180.png",
+}
+SITO_WEB = {
+    "@type": "WebSite", "@id": SITO + "#sito", "url": SITO, "name": "EvoDrama",
+    "alternateName": ["evodrama.net", "Archivio di evodrama.net"], "inLanguage": "it",
+    "description": "L’archivio di evodrama.net, il sito del Centro Studi sul Teatro Medioevale e Rinascimentale.",
+    "publisher": {"@id": SITO + "#centro"},
+}
+
+
+def data_iso(anno, giorno):
+    if not giorno["num"] or giorno["mese"] not in MESI:
+        return ""
+    return f"{anno}-{MESI.index(giorno['mese']) + 1:02d}-{int(giorno['num']):02d}"
+
+
+def evento(k):
+    """Il convegno come Event di schema.org, con le date ricavate dal programma."""
+    date = sorted(d for d in (data_iso(k["anno"], g) for g in k["giorni"]) if d)
+    if not date:
+        return None
+    luogo = {"@type": "Place", "name": k["luogo"]["sede"] or k["citta"],
+             "address": {"@type": "PostalAddress", "addressLocality": k["citta"], "addressCountry": "IT"}}
+    return {"@type": "Event", "name": f'{k["tema"]} ({k["numero"]})', "startDate": date[0], "endDate": date[-1],
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": luogo, "organizer": {"@id": SITO + "#centro"}, "inLanguage": "it",
+            "url": f'{SITO}convegni/{k["anno"]}.html',
+            "description": f'{k["numero"]} del Centro Studi sul Teatro Medioevale e Rinascimentale, '
+                           f'{k["luogo"]["testo"]}.'}
+
 
 # --------------------------------------------------------------------------- utilità
 COLORE_CITTA = {"Viterbo": "minio", "Roma": "lapis", "Vicenza": "porpora", "Anagni": "verderame"}
@@ -381,8 +424,15 @@ STELLA = ('<svg class="stella" viewBox="-12 -12 24 24" aria-hidden="true"><path 
           '4.8 2 7.8 7.8 2 4.8 0 11-2 4.8-7.8 7.8-4.8 2-11 0-4.8-2-7.8-7.8-2-4.8z"/></svg>')
 
 
-def pagina(path, titolo, corpo, desc, sezione="", cls="", stile=""):
-    root = "../" * path.count("/")
+def pagina(path, titolo, corpo, desc, sezione="", cls="", stile="", dati=(), indicizza=True, root=None):
+    root = "../" * path.count("/") if root is None else root
+    url = SITO + ("" if path == "index.html" else path)
+    if indicizza:
+        PAGINE.append(path)
+    grafo = [SITO_WEB, CENTRO] + [d for d in dati if d]
+    ld = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False)
+    robots = "" if indicizza else '<meta name="robots" content="noindex">\n'
+    canonico = f'<link rel="canonical" href="{url}">' if indicizza else ""
     voci = "".join(
         f'<li><a href="{root}{href}"{" aria-current=\"page\"" if href == sezione else ""}>{nome}</a></li>'
         for href, nome in NAV)
@@ -396,6 +446,19 @@ def pagina(path, titolo, corpo, desc, sezione="", cls="", stile=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titolo)}</title>
 <meta name="description" content="{E(desc)}">
+{robots}{canonico}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvoDrama">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="{E(titolo)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITO}assets/img/condivisione.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EvoDrama, Centro Studi sul Teatro Medioevale e Rinascimentale">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
 <meta name="theme-color" content="#14235e">
 <link rel="icon" href="{root}assets/img/marchio.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/img/marchio-180.png">
@@ -589,7 +652,7 @@ def pagina_home(convegni, spettacoli, volumi, persone, notizie):
   <ul>{ultime}</ul>
 </section>
 """
-    pagina("index.html", "EvoDrama · Centro Studi sul Teatro Medioevale e Rinascimentale", corpo,
+    pagina("index.html", "EvoDrama, l’archivio di evodrama.net · Centro Studi sul Teatro Medioevale e Rinascimentale", corpo,
            "L’archivio di evodrama.net: i 34 convegni (1976–2009), gli spettacoli, le pubblicazioni e i "
            "relatori del Centro Studi sul Teatro Medioevale e Rinascimentale fondato da Federico Doglio.",
            cls="casa")
@@ -644,7 +707,7 @@ def pagina_centro(convegni):
          f'<div class="prosa contatti">{contatti}</div>'
          '<p class="nota">Indirizzi e recapiti sono quelli pubblicati sul sito nel 2015.</p>')}
 """
-    pagina("centro.html", "Il Centro Studi · EvoDrama", corpo,
+    pagina("centro.html", "Il Centro Studi sul Teatro Medioevale e Rinascimentale · EvoDrama", corpo,
            "Storia, comitato scientifico, sedi e contatti del Centro Studi sul Teatro Medioevale e Rinascimentale.",
            sezione="centro.html")
 
@@ -689,7 +752,7 @@ def pagina_convegni(convegni, spettacoli):
   {"".join(blocchi)}
 </section>
 """
-    pagina("convegni/index.html", "I convegni 1976 – 2009 · EvoDrama", corpo,
+    pagina("convegni/index.html", "I convegni internazionali di studi 1976 – 2009 · EvoDrama", corpo,
            "I 34 convegni internazionali del Centro Studi sul Teatro Medioevale e Rinascimentale, anno per anno.",
            sezione="convegni/index.html")
 
@@ -773,7 +836,8 @@ def pagina_convegno(k, convegni, spettacoli, volumi):
 """
     pagina(f'convegni/{k["anno"]}.html', f'{k["anno"]} · {k["tema"]} · EvoDrama', corpo,
            f'{k["numero"]} del Centro Studi sul Teatro Medioevale e Rinascimentale: {k["tema"]}. '
-           f'{k["luogo"]["testo"]}.', sezione="convegni/index.html", stile=f'--tc: var(--{k["colore"]})')
+           f'{k["luogo"]["testo"]}.', sezione="convegni/index.html", stile=f'--tc: var(--{k["colore"]})',
+           dati=[evento(k)])
 
 
 def pagina_spettacoli(intro, spettacoli, convegni):
@@ -807,7 +871,7 @@ def pagina_spettacoli(intro, spettacoli, convegni):
   <ol class="locandine">{"".join(carte)}</ol>
 </section>
 """
-    pagina("spettacoli.html", "Gli spettacoli · EvoDrama", corpo,
+    pagina("spettacoli.html", "Gli spettacoli di teatro medievale e rinascimentale · EvoDrama", corpo,
            "Gli spettacoli promossi e realizzati dal Centro Studi sul Teatro Medioevale e Rinascimentale "
            "dal 1976 al 2009: titoli, registi, compagnie, luoghi.", sezione="spettacoli.html")
 
@@ -849,7 +913,7 @@ def pagina_pubblicazioni(intro, note, volumi):
   <div class="prosa listino"><p class="nota">Prezzi e contatti sono quelli del listino pubblicato sul sito nel 2015.</p>{"".join(note)}</div>
 </section>
 """
-    pagina("pubblicazioni.html", "Le pubblicazioni · EvoDrama", corpo,
+    pagina("pubblicazioni.html", "Gli atti dei convegni: le pubblicazioni · EvoDrama", corpo,
            "Gli atti dei convegni internazionali del Centro Studi sul Teatro Medioevale e Rinascimentale: "
            "34 volumi dal 1976 al 2009.", sezione="pubblicazioni.html")
 
@@ -904,7 +968,7 @@ def pagina_relatori(persone, convegni):
   come relatori. Saluti, presidenze e tavole rotonde non sono compresi.</p>
 </section>
 """
-    pagina("relatori.html", "I relatori · EvoDrama", corpo,
+    pagina("relatori.html", "I relatori dei convegni, 1976 – 2009 · EvoDrama", corpo,
            f"Indice dei {len(persone)} relatori dei convegni del Centro Studi sul Teatro Medioevale e "
            "Rinascimentale, con gli anni e i titoli degli interventi.", sezione="relatori.html")
 
@@ -963,11 +1027,39 @@ def pagina_notizie(notizie):
                     'il ritorno a Viterbo, l’archivio di documentari e registrazioni.</p>', quadro="serlio-strada") + f"""
 <section class="fascia notizie">{art}</section>
 """
-    pagina("notizie.html", "Notizie dal Centro · EvoDrama", corpo,
-           "Le notizie pubblicate su evodrama.net nel 2015.", sezione="notizie.html")
+    pagina("notizie.html", "Notizie dal Centro, 2015 · EvoDrama", corpo,
+           "Le notizie pubblicate su evodrama.net nel 2015 dal Centro Studi sul Teatro Medioevale e Rinascimentale: convegni, spettacoli, ricordi.", sezione="notizie.html")
 
 
 # --------------------------------------------------------------------------- montaggio
+def pagina_404():
+    corpo = testata("inchiostro", "Pagina non trovata", "Questa pagina non c’è",
+                    '<p class="sotto">L’indirizzo che hai seguito non esiste in questo archivio.</p>') + """
+<section class="fascia lettura sola">
+  <div class="prosa">
+    <p>Se veniva dal vecchio <em>evodrama.net</em>, i contenuti sono tutti qui: parti dai
+    <a href="/convegni/index.html">convegni</a>, dagli <a href="/spettacoli.html">spettacoli</a> o
+    dall’<a href="/relatori.html">indice dei relatori</a>, oppure sfoglia
+    <a href="/source/index.html">il sito originale com’era</a>.</p>
+    <p><a href="/index.html">Torna alla pagina iniziale&nbsp;→</a></p>
+  </div>
+</section>
+"""
+    pagina("404.html", "Pagina non trovata · EvoDrama", corpo, "Pagina non trovata nell’archivio di evodrama.net.",
+           indicizza=False, root="/")
+
+
+def sitemap():
+    def prio(p):
+        return "1.0" if p == "index.html" else "0.6" if p.startswith("convegni/1") or p.startswith("convegni/2") else "0.8"
+    righe = "".join(f"  <url><loc>{SITO}{'' if p == 'index.html' else p}</loc><lastmod>{GIORNO_BUILD}</lastmod>"
+                    f"<priority>{prio(p)}</priority></url>\n" for p in PAGINE)
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     f"{righe}</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITO}sitemap.xml\n", encoding="utf-8")
+
+
 def build():
     temi = L.convegni_list()
     indice, interventi, convegni = {}, {}, []
@@ -998,6 +1090,8 @@ def build():
     pagina_relatori(persone, convegni)
     pagina_prosperi()
     pagina_notizie(notizie)
+    pagina_404()
+    sitemap()
     n_int = sum(len(v) for v in interventi.values())
     print(f"{len(convegni)} convegni, {len(spettacoli)} spettacoli, {len(volumi)} volumi, "
           f"{len(persone)} relatori, {n_int} interventi con titolo")

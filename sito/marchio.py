@@ -5,6 +5,7 @@ funziona come favicon, nella barra del sito e nel volume. Scrive:
 
   docs/assets/img/marchio.svg       a colori (favicon, volume)
   docs/assets/img/marchio-180.png   icona per la schermata Home dei telefoni (serve WeasyPrint)
+  docs/assets/img/condivisione.png  anteprima dei link sui social e nelle chat (1200×630)
   libro/img/marchio.svg             a un colore, nel rosso del volume
 
     .venv/bin/python sito/marchio.py
@@ -93,10 +94,35 @@ def png(svg, out, lato):
     tmp.unlink()
 
 
+def condivisione(out):
+    """Immagine per le anteprime dei link (1200×630): marchio, nome e sottotitolo."""
+    from weasyprint import HTML
+    f = (ROOT / "docs/assets/fonts").as_uri()
+    pagina = f"""<style>
+@font-face {{ font-family: G; src: url({f}/grenze-gotisch-latin-wght-normal.woff2); font-weight: 100 900; }}
+@font-face {{ font-family: S; src: url({f}/alegreya-sans-sc-latin-500-normal.woff2); }}
+@page {{ size: 1200px 630px; margin: 0 }}
+body {{ margin: 0; width: 1200px; height: 630px; display: flex; align-items: center; gap: 56px; padding: 0 90px;
+  box-sizing: border-box; color: {ORO_CHIARO};
+  background: {NOTTE} radial-gradient(1300px 900px at 900px -100px, #2c4bb0 0%, #22398f 30%, {BLU} 50%, #142463 75%, {NOTTE} 100%) no-repeat; }}
+.m {{ width: 300px; height: 300px; flex: none }} .m svg {{ width: 300px; height: 300px }}
+h1 {{ font: 800 150px/0.9 G; margin: 0 0 22px }}
+p {{ font: 500 31px/1.3 S; letter-spacing: .12em; margin: 0; color: #f4ecd9 }}
+p.u {{ margin-top: 26px; font-size: 26px; color: {ORO_CHIARO} }}
+</style><div class="m">{svg_colori()}</div><div><h1>EvoDrama</h1>
+<p>Centro Studi sul Teatro<br>Medioevale e Rinascimentale</p><p class="u">1975 – 2015 · evodrama.net</p></div>"""
+    tmp = out.with_suffix(".pdf")
+    HTML(string=pagina, base_url=str(ROOT)).write_pdf(tmp)
+    subprocess.run(["pdftoppm", "-png", "-singlefile", "-r", "72", "-scale-to-x", "1200", "-scale-to-y", "630",
+                    tmp, out.with_suffix("")], check=True)
+    tmp.unlink()
+
+
 if __name__ == "__main__":
     img = ROOT / "docs/assets/img"
     (img / "marchio.svg").write_text(svg_colori(), encoding="utf-8")
     (ROOT / "libro/img/marchio.svg").write_text(svg_inchiostro(RUBRICA), encoding="utf-8")
     if "--senza-png" not in sys.argv:
         png(svg_colori(fondo_quadrato=True), img / "marchio-180.png", 180)
-    print("marchio.svg e marchio-180.png scritti")
+        condivisione(img / "condivisione.png")
+    print("marchio.svg, marchio-180.png e condivisione.png scritti")
