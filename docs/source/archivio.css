@@ -1,0 +1,6 @@
+/* Nota in cima alle pagine del sito originale: è una copia d'archivio, il sito vivo è un livello sopra. */
+.archivio { margin: 0; padding: .7em 1em; text-align: center; font: 14px/1.4 Georgia, "Times New Roman", serif;
+  color: #f3ead6; background: #14215c; }
+.archivio b { font-weight: normal; font-style: italic; }
+.archivio a { color: #e7c063; text-decoration: none; border-bottom: 1px solid rgba(231, 192, 99, .5); margin-left: .6em; white-space: nowrap; }
+.archivio a:hover { border-bottom-color: currentColor; }

@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.DS_Store
+# file intermedi e copie locali
+libro/index.html
+libro/EvoDrama.pdf
+libro/*.zip

@@ -1,0 +1,235 @@
+/* EvoDrama — stile del microsito (schermo). La stampa è in stampa.css. */
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-400-italic.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 600; font-display: swap;
+  src: url(fonts/eb-garamond-latin-600-italic.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/eb-garamond-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/eb-garamond-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/cinzel-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/cinzel-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1EFF, U+A720-A7FF; }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/cinzel-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(fonts/cinzel-latin-ext-700-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1EFF, U+A720-A7FF; }
+
+:root {
+  --carta: #f6f0e2;
+  --carta-2: #efe6d2;
+  --inchiostro: #2a2119;
+  --inchiostro-2: #5c4f42;
+  --rubrica: #9a2a17;
+  --oro: #a9823a;
+  --filo: #d6c7a6;
+  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --capitale: "Cinzel", "Trajan Pro", "EB Garamond", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --carta: #1b1612; --carta-2: #241d17; --inchiostro: #eadfc8; --inchiostro-2: #b9aa90;
+    --rubrica: #e2765a; --oro: #d0a85a; --filo: #4a3d2f;
+  }
+}
+:root[data-theme="dark"] {
+  --carta: #1b1612; --carta-2: #241d17; --inchiostro: #eadfc8; --inchiostro-2: #b9aa90;
+  --rubrica: #e2765a; --oro: #d0a85a; --filo: #4a3d2f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+a { color: var(--rubrica); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+em { font-style: italic; }
+strong { font-weight: 600; }
+
+main, .dedica, .toc, .colophon { max-width: 40rem; margin: 0 auto; padding: 0 16px; }
+
+/* ---------------------------------------------------------------- copertina */
+.copertina {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 3rem 16px;
+  border-bottom: 1px solid var(--filo);
+}
+.copertina .sopra, .kicker {
+  font-family: var(--capitale); font-size: .78rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--oro); margin: 0 0 .6rem;
+}
+.copertina .titolo {
+  font-family: var(--capitale); font-weight: 700; color: var(--rubrica);
+  font-size: clamp(3rem, 12vw, 6.5rem); letter-spacing: .06em; line-height: 1; margin: .4rem 0 .6rem;
+}
+.copertina .sottotitolo {
+  font-family: var(--capitale); font-size: clamp(1.05rem, 3.4vw, 1.6rem); letter-spacing: .08em;
+  line-height: 1.35; margin: 0 0 2rem;
+}
+.copertina .banner {
+  width: min(100%, 46rem); height: auto; display: block;
+  border-top: 3px double var(--oro); border-bottom: 3px double var(--oro); padding: 6px 0;
+}
+.copertina .anni { font-family: var(--capitale); font-size: 1.3rem; letter-spacing: .2em; margin: 2rem 0 .4rem; }
+.fregio { color: var(--rubrica); font-size: 1.8rem; margin: .2rem 0; text-align: center; }
+.copertina .sotto { font-style: italic; color: var(--inchiostro-2); margin: .4rem 0 0; }
+
+/* ---------------------------------------------------------------- dedica */
+.dedica { padding-top: 5rem; padding-bottom: 4rem; font-style: italic; font-size: 1.3rem; }
+.dedica p { margin: 0 0 .9rem; }
+.dedica p:first-child { color: var(--rubrica); }
+
+/* ---------------------------------------------------------------- indice */
+.toc { padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--filo); }
+.toc h2 { font-family: var(--capitale); font-weight: 400; color: var(--rubrica); text-align: center;
+  letter-spacing: .12em; font-size: 1.6rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc > ol > li { margin: 1rem 0 .3rem; font-family: var(--capitale); font-size: .95rem; letter-spacing: .06em; }
+.toc li ol { font-family: var(--serif); letter-spacing: 0; font-size: 1.02rem; margin: .35rem 0 0 1rem; }
+.toc li ol li { margin: .15rem 0; line-height: 1.35; }
+.toc a { color: inherit; text-decoration: none; }
+.toc a:hover { color: var(--rubrica); text-decoration: underline; }
+
+/* ---------------------------------------------------------------- capitoli */
+.cap { padding: 4rem 0 1rem; border-top: 1px solid var(--filo); }
+.cap h2 {
+  font-family: var(--capitale); font-weight: 400; font-size: 1.65rem; line-height: 1.25;
+  letter-spacing: .03em; color: var(--rubrica); margin: 0 0 1.6rem; hyphens: manual;
+}
+.cap .kicker { margin-bottom: .5rem; }
+.testo p { margin: 0 0 .75rem; text-align: justify; }
+.testo p.c { text-align: center; }
+.testo h3 { font-family: var(--capitale); font-weight: 400; font-size: 1.05rem; letter-spacing: .06em;
+  color: var(--inchiostro); margin: 1.6rem 0 .8rem; }
+.testo h4 { font-weight: 600; }
+
+/* capolettera sulle pagine di prosa */
+.testo p.primo::first-letter {
+  font-family: var(--capitale); color: var(--rubrica); float: left;
+  font-size: 3.4em; line-height: .8; padding: .08em .1em 0 0;
+}
+
+.parte {
+  min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; border-top: 1px solid var(--filo); padding: 4rem 16px;
+}
+.parte h1 {
+  font-family: var(--capitale); font-weight: 400; color: var(--rubrica); letter-spacing: .08em;
+  font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; margin: 0;
+}
+.parte h1 span { display: block; font-size: .5em; color: var(--inchiostro-2); letter-spacing: .2em; margin-top: .6rem; }
+
+/* ---------------------------------------------------------------- convegni */
+.convegno .luogo-data { font-style: italic; color: var(--inchiostro-2); text-align: left; margin-bottom: 1.4rem; }
+.convegno .testo p.c {
+  font-size: .82rem; letter-spacing: .04em; color: var(--inchiostro-2); margin-bottom: .3rem; line-height: 1.35;
+}
+.convegno .testo p.c strong { color: var(--inchiostro); }
+.convegno h3.programma {
+  font-family: var(--capitale); font-weight: 400; font-size: 1rem; letter-spacing: .2em; text-align: center;
+  color: var(--oro); margin: 2rem 0 1rem;
+}
+.convegno h3.programma::before, .convegno h3.programma::after { content: " ❧ "; color: var(--rubrica); }
+.convegno h4.giorno {
+  font-family: var(--capitale); font-weight: 400; color: var(--rubrica); font-size: 1rem;
+  letter-spacing: .08em; margin: 1.8rem 0 .5rem; border-bottom: 1px solid var(--filo); padding-bottom: .2rem;
+}
+.convegno p.ore { font-size: .95rem; color: var(--inchiostro-2); margin: 1rem 0 .3rem; text-align: left; }
+.convegno p.ore strong { font-weight: 600; }
+.convegno p.sezione { font-variant: small-caps; letter-spacing: .05em; margin-top: .8rem; text-align: left; }
+.convegno p.rel { text-align: left; padding-left: 1.2rem; text-indent: -1.2rem; }
+.nome { font-size: .84em; letter-spacing: .06em; font-weight: 600; }
+
+/* ---------------------------------------------------------------- tabelle */
+table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.35; margin: 1rem 0 1.5rem; }
+td, th { vertical-align: top; padding: .45rem .5rem; border-bottom: 1px solid var(--filo); text-align: left; }
+td p { margin: 0 0 .3rem; text-align: left; }
+.tabella-scorre { overflow-x: auto; }
+
+table.crono { font-size: .95rem; }
+table.crono th {
+  font-family: var(--capitale); font-weight: 400; font-size: .72rem; letter-spacing: .14em;
+  color: var(--oro); border-bottom: 2px solid var(--oro);
+}
+table.crono td.anno { font-family: var(--capitale); white-space: nowrap; font-variant-numeric: lining-nums; }
+table.crono td.anno a { text-decoration: none; }
+table.crono td.luogo { font-variant: small-caps; color: var(--inchiostro-2); hyphens: none; }
+table.crono th:nth-child(1) { width: 9%; } table.crono th:nth-child(2) { width: 46%; }
+table.crono th:nth-child(3) { width: 11%; } table.crono th:nth-child(4) { width: 34%; }
+th { font-weight: 600; }
+table.spettacoli th, table.listino th { font-family: var(--capitale); font-weight: 400; font-size: .7rem;
+  letter-spacing: .1em; color: var(--oro); border-bottom: 2px solid var(--oro); }
+table.spettacoli td:first-child { white-space: nowrap; font-variant-numeric: lining-nums; }
+table.listino td:last-child { white-space: nowrap; }
+table.crono tr:nth-child(even) td { background: var(--carta-2); }
+
+
+.nota { font-style: italic; color: var(--inchiostro-2); text-align: left !important; }
+
+/* ---------------------------------------------------------------- indice dei relatori */
+.indice .colonne { column-width: 15rem; column-gap: 2rem; }
+.indice h3.lettera {
+  font-family: var(--capitale); color: var(--rubrica); font-weight: 400; font-size: 1.2rem;
+  margin: 1rem 0 .3rem; break-after: avoid;
+}
+.indice p.voce { margin: 0 0 .15rem; text-align: left; font-size: 1rem; line-height: 1.3;
+  padding-left: 1rem; text-indent: -1rem; break-inside: avoid; }
+.indice .anni { color: var(--inchiostro-2); font-size: .9em; font-variant-numeric: lining-nums; }
+.indice .anni a { color: inherit; }
+
+/* ---------------------------------------------------------------- notizie, colophon */
+.notizia .kicker { color: var(--rubrica); }
+.colophon { padding-top: 3rem; padding-bottom: 5rem; text-align: center; font-size: 1rem;
+  color: var(--inchiostro-2); border-top: 1px solid var(--filo); margin-top: 3rem; }
+.colophon .su a { font-family: var(--capitale); font-size: .8rem; letter-spacing: .15em; }
+
+.vai-indice {
+  position: fixed; right: 16px; bottom: 16px; font-family: var(--capitale); font-size: .75rem;
+  letter-spacing: .15em; text-decoration: none; color: var(--carta); background: var(--rubrica);
+  padding: .55rem .9rem; border-radius: 2px; box-shadow: 0 2px 8px rgba(0,0,0,.2); opacity: .9;
+}
+
+/* ---------------------------------------------------------------- telefono */
+@media (max-width: 640px) {
+  body { font-size: 1.1rem; }
+  .testo p { text-align: left; }
+  table.crono thead { display: none; }
+  table.crono, table.crono tbody, table.crono tr, table.crono td { display: block; width: 100%; }
+  table.crono tr { padding: .6rem 0; border-bottom: 1px solid var(--filo); }
+  table.crono td { border: 0; padding: .1rem .3rem; background: none !important; }
+  table.crono td.anno { font-size: 1.2rem; }
+  table.spettacoli, table.listino { min-width: 34rem; }
+}
