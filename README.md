@@ -76,6 +76,10 @@ dei convegni, l'evento con date e luogo. La sitemap elenca le pagine del sito nu
 contenuti aggiorna `GIORNO_BUILD` in `sito/build.py`. Le pagine di `docs/source` hanno `noindex`: sono
 una copia dei testi già presenti nel sito nuovo.
 
+La sitemap è inviata a Google Search Console (proprietà `sc-domain:archimedix.net`). Per Bing e gli altri
+motori che usano IndexNow la chiave è `docs/5ca377a145f7e28ba61fdb218e037159.txt`: dopo un cambiamento si possono segnalare le pagine
+con una richiesta a `https://api.indexnow.org/indexnow` (host, key e `urlList`).
+
 ## Il volume
 
 17×24 cm, con testatine, numeri di pagina, indice generale con le pagine, tavola cronologica e indice dei
