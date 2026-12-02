@@ -40,6 +40,8 @@ python3 -m http.server -d docs 8766                                             
   (`mix-blend-mode`) su immagini in scala di grigi.
 - Il carattere gotico (Grenze Gotisch) piace e resta. Niente stelle o decorazioni natalizie.
 - La dedica a Tadek sta solo nel PDF (`DEDICA_IN_HOME = False`).
+- Nel PDF la dedica è firmata «Archimedix» e il colophon dell'ultima pagina lo indica come autore del
+  progetto grafico e dell'impaginazione.
 - In fondo al sito c'è «Made with love by archimedix».
 - Lingua dei testi e dei commenti nel codice: italiano.
 

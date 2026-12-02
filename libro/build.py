@@ -32,6 +32,7 @@ In queste pagine ho raccolto tutto il sito del Centro: la storia, i trentaquattr
 gli spettacoli, le pubblicazioni e le notizie degli ultimi anni.</p>
 <p>Perché quarant’anni di ricerca e di teatro restino a portata di mano,
 anche senza un indirizzo web.</p>
+<p class="firma">Archimedix</p>
 """
 
 # --------------------------------------------------------------------------- sorgenti

@@ -111,6 +111,8 @@ main, .dedica, .toc, .colophon { max-width: 40rem; margin: 0 auto; padding: 0 16
 .dedica { padding-top: 5rem; padding-bottom: 4rem; font-style: italic; font-size: 1.3rem; }
 .dedica p { margin: 0 0 .9rem; }
 .dedica p:first-child { color: var(--rubrica); }
+.dedica p.firma { text-align: right; margin-top: 1.8rem; font-style: normal; font-family: var(--capitale);
+  font-size: .85em; letter-spacing: .12em; color: var(--rubrica); }
 
 /* ---------------------------------------------------------------- indice */
 .toc { padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--filo); }
@@ -214,6 +216,7 @@ table.crono tr:nth-child(even) td { background: var(--carta-2); }
 .notizia .kicker { color: var(--rubrica); }
 .colophon { padding-top: 3rem; padding-bottom: 5rem; text-align: center; font-size: 1rem;
   color: var(--inchiostro-2); border-top: 1px solid var(--filo); margin-top: 3rem; }
+.colophon .autore { font-family: var(--capitale); font-size: .9em; letter-spacing: .1em; color: var(--rubrica); }
 .colophon .su a { font-family: var(--capitale); font-size: .8rem; letter-spacing: .15em; }
 
 .vai-indice {
