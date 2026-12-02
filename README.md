@@ -23,6 +23,7 @@ evodrama/
 │   ├── source/                      il sito originale (copia dell'aprile 2024), ripulito
 │   └── CNAME, .nojekyll             dominio e impostazioni di GitHub Pages
 ├── sito/build.py    genera le pagine di docs/ leggendo docs/source
+├── sito/marchio.py  disegna il marchio (favicon, barra del sito, volume)
 └── libro/           genera il volume: build.py, template.html, style.css, stampa.css, fonts/, img/
 ```
 
@@ -82,6 +83,18 @@ menu e stile sono rimasti com'erano. In cima a ogni pagina c'è una nota che rim
 
 I nomi dei file (`index5c7e.html`, …) sono quelli dati da HTTrack: i generatori li usano, quindi non si
 cambiano.
+
+## Il marchio
+
+Le iniziali «ED» in Grenze Gotisch dentro un quadrilobo gotico. `sito/marchio.py` ricava le lettere
+dai contorni del carattere, così il marchio non dipende dal font, e scrive `docs/assets/img/marchio.svg`
+(a colori: favicon, barra e piede del sito), `docs/assets/img/marchio-180.png` (icona per la schermata
+Home dei telefoni) e `libro/img/marchio.svg` (a un colore, in copertina e nel colophon del volume).
+Va rilanciato solo per cambiare il disegno:
+
+```bash
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/python sito/marchio.py
+```
 
 ## Immagini
 

@@ -397,7 +397,8 @@ def pagina(path, titolo, corpo, desc, sezione="", cls="", stile=""):
 <title>{E(titolo)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#14235e">
-<link rel="icon" href="{root}assets/img/stella.svg" type="image/svg+xml">
+<link rel="icon" href="{root}assets/img/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/img/marchio-180.png">
 <link rel="preload" href="{root}assets/fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/sito.css?v={VER}">
 <script>document.documentElement.className = "js";</script>
@@ -405,7 +406,7 @@ def pagina(path, titolo, corpo, desc, sezione="", cls="", stile=""):
 <body class="{cls}"{stile}>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="barra">
-  <a class="marchio" href="{root}index.html" aria-label="EvoDrama, pagina iniziale">{STELLA}<span>EvoDrama</span></a>
+  <a class="marchio" href="{root}index.html" aria-label="EvoDrama, pagina iniziale"><img class="sigillo" src="{root}assets/img/marchio.svg" alt="" width="40" height="40"><span>EvoDrama</span></a>
   <input type="checkbox" id="m-check" class="m-check" aria-label="Apri o chiudi il menu">
   <label class="m-btn" for="m-check"><span class="apri">Menu</span><span class="chiudi">Chiudi</span></label>
   <nav class="menu" aria-label="Sezioni del sito"><ul>{voci}</ul></nav>
@@ -415,7 +416,7 @@ def pagina(path, titolo, corpo, desc, sezione="", cls="", stile=""):
 </main>
 <footer class="piede">
   <div class="piede-su">
-    <p class="piede-marchio">EvoDrama</p>
+    <p class="piede-marchio"><img class="sigillo" src="{root}assets/img/marchio.svg" alt="" width="80" height="80">EvoDrama</p>
     <p class="piede-motto">Medioevo · Teatro · Ricerca · Spettacolo · Educazione</p>
   </div>
   <div class="piede-griglia">

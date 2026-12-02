@@ -105,6 +105,8 @@ main, .dedica, .toc, .colophon { max-width: 40rem; margin: 0 auto; padding: 0 16
 }
 .copertina .anni { font-family: var(--capitale); font-size: 1.3rem; letter-spacing: .2em; margin: 2rem 0 .4rem; }
 .fregio { color: var(--rubrica); font-size: 1.8rem; margin: .2rem 0; text-align: center; }
+.fregio.sigillo { line-height: 0; margin: .6rem 0; }
+.fregio.sigillo img { width: 3rem; height: 3rem; }
 .copertina .sotto { font-style: italic; color: var(--inchiostro-2); margin: .4rem 0 0; }
 
 /* ---------------------------------------------------------------- dedica */

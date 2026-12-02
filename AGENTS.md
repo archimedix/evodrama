@@ -39,6 +39,8 @@ python3 -m http.server -d docs 8766                                             
 - Sui dipinti non vanno scritte né didascalie: sono solo una scelta grafica. Il colore lo dà il CSS
   (`mix-blend-mode`) su immagini in scala di grigi.
 - Il carattere gotico (Grenze Gotisch) piace e resta. Niente stelle o decorazioni natalizie.
+- Il marchio (quadrilobo con «ED») è generato da `sito/marchio.py`: i file `marchio*` non si ritoccano a
+  mano. Nel volume si usa la versione a un colore.
 - La dedica a Tadek sta solo nel PDF (`DEDICA_IN_HOME = False`).
 - Nel PDF la dedica è firmata «Archimedix» e il colophon dell'ultima pagina lo indica come autore del
   progetto grafico e dell'impaginazione.

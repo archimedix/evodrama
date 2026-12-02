@@ -34,6 +34,8 @@ main, .dedica, .toc, .colophon { max-width: none; padding: 0; margin: 0; }
 .copertina .sottotitolo { font-size: 15pt; }
 .copertina .banner { width: 134mm; }
 .copertina .anni { font-size: 13pt; }
+.copertina .sigillo img { width: 17mm; height: 17mm; }
+.colophon .sigillo img { width: 11mm; height: 11mm; }
 
 /* dedica: pagina dispari dopo la copertina */
 .dedica { page: nuda; break-before: right; padding: 55mm 8mm 0; font-size: 12.5pt; }
